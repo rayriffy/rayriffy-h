@@ -1,5 +1,12 @@
 # @riffyh/example
 
+## 1.0.9
+
+### Patch Changes
+
+- Updated dependencies [3bdf1c5]
+  - @riffyh/server@1.3.6
+
 ## 1.0.8
 
 ### Patch Changes

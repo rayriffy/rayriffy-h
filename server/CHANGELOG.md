@@ -1,5 +1,11 @@
 # @riffyh/server
 
+## 1.3.6
+
+### Patch Changes
+
+- 3bdf1c5: Allow browsers and shared caches to reuse image responses for the same origin. Serve consistent cache lifetimes of one day for browsers and 30 days for CDNs on both fresh and cached images.
+
 ## 1.3.5
 
 ### Patch Changes
