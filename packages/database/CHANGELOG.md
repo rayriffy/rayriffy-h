@@ -1,5 +1,12 @@
 # @riffyh/database
 
+## 1.0.9
+
+### Patch Changes
+
+- Updated dependencies [2c3a0e1]
+  - @riffyh/commons@3.1.0
+
 ## 1.0.8
 
 ### Patch Changes

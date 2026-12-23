@@ -1,5 +1,19 @@
 # @riffyh/example
 
+## 1.0.8
+
+### Patch Changes
+
+- 2c3a0e1: Add Koakuma API v1 browsing, search, tags and gallery metadata. Support external reader links and inline reading from original image URLs on Koakuma's download page with three browser cookie values and a user agent.
+- Updated dependencies [2c3a0e1]
+  - @riffyh/adapter-koakuma@1.1.0
+  - @riffyh/commons@3.1.0
+  - @riffyh/server@1.3.5
+  - @riffyh/adapter-ehentai@2.0.2
+  - @riffyh/adapter-nhentai@1.2.7
+  - @riffyh/adapter-store@1.2.10
+  - @riffyh/execute@1.0.12
+
 ## 1.0.7
 
 ### Patch Changes
