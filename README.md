@@ -84,9 +84,11 @@ A list of stores for each data source to be saved locally in the database via th
 We currently provide the following officially supported data source adapters:
 
 - [`@riffyh/adapter-nhentai`](./adapter/nhentai/)
-- [`@riffyh/adapter-niyaniya`](./adapter/niyaniya/)
+- [`@riffyh/adapter-koakuma`](./adapter/koakuma/) (successor to Niyaniya)
 - [`@riffyh/adapter-ehentai`](./adapter/ehentai/)
 - [`@riffyh/adapter-store`](./adapter/store/)
+
+The [example server](./example/riffyh.config.ts) enables Koakuma with `KOAKUMA_API_KEY`. For [inline reading from original images](./adapter/koakuma/README.md#reading-original-images), also configure the three Koakuma cookies and browser user agent. ExHentai is optional and requires all three `EHENTAI_*` values when enabled. See [example/.env.example](./example/.env.example).
 
 Beyond these, you can easily create your own data source by writing a custom adapter that satisfies the [`DataSource`](./packages/commons/src/models/dataSourceModel.ts) interface. This allows you to integrate essentially any data source into your server.
 
@@ -96,6 +98,8 @@ Beyond these, you can easily create your own data source by writing a custom ada
 
 - Return a complete `Gallery` with `pages` when the upstream source already provides everything in one request.
 - Return `GalleryMetadata` with `pageCount` for a progressive source, and also implement `getGalleryPages({ id, offset, limit })`. Page results contain ordered `pages` and a nullable `nextOffset`.
+
+If the source only provides metadata, set `externalReaderUrl` to an HTTPS reader link on that metadata. The web client opens the source reader on request and skips page loading. Full-gallery consumers still require a source that can resolve page images.
 
 The server keeps `GET /gallery` as the complete-gallery compatibility endpoint. The web reader uses `GET /gallery/initial` followed by `GET /gallery/pages` only when the adapter returns metadata. `getFullGallery` from `@riffyh/commons` is available to command-line or storage consumers that always need a complete gallery.
 

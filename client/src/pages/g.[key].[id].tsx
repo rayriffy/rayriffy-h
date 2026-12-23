@@ -27,7 +27,12 @@ const Page = () => {
       return response.data;
     },
   });
-  const progressive = data !== undefined && !("pages" in data);
+  const reader =
+    data && "externalReaderUrl" in data && data.externalReaderUrl
+      ? URL.parse(data.externalReaderUrl)
+      : null;
+  const externalReader = reader?.protocol === "https:" ? reader : null;
+  const progressive = data !== undefined && !("pages" in data) && !externalReader;
   const pagesQuery = useInfiniteQuery({
     queryKey: ["gallery-pages", key, id],
     enabled: progressive,
@@ -92,26 +97,40 @@ const Page = () => {
             <TagsRenderer tags={data.tags} />
           </div>
         </article>
-        <div className="w-full">
+        <div className="flex w-full flex-wrap items-center gap-3">
           <Favorite gallery={data} />
+          {externalReader && (
+            <a
+              className="btn btn-primary"
+              href={externalReader.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read on {externalReader.hostname}
+            </a>
+          )}
         </div>
       </section>
-      <div className="divider-item divider mb-8 container-4xl">
-        <BookOpenTextIcon className="w-12" />
-      </div>
-      {progressive && pagesQuery.isPending ? (
-        <CenterLayout className="py-12">
-          <Loading />
-        </CenterLayout>
-      ) : (
-        <GalleryPages
-          dataSource={data.key}
-          error={pageError}
-          hasNextPage={progressive && pagesQuery.hasNextPage}
-          isFetchingNextPage={pagesQuery.isFetchingNextPage}
-          onLoadMore={() => void pagesQuery.fetchNextPage()}
-          pages={pages}
-        />
+      {!externalReader && (
+        <Fragment>
+          <div className="divider-item divider mb-8 container-4xl">
+            <BookOpenTextIcon className="w-12" />
+          </div>
+          {progressive && pagesQuery.isPending ? (
+            <CenterLayout className="py-12">
+              <Loading />
+            </CenterLayout>
+          ) : (
+            <GalleryPages
+              dataSource={data.key}
+              error={pageError}
+              hasNextPage={progressive && pagesQuery.hasNextPage}
+              isFetchingNextPage={pagesQuery.isFetchingNextPage}
+              onLoadMore={() => void pagesQuery.fetchNextPage()}
+              pages={pages}
+            />
+          )}
+        </Fragment>
       )}
     </Fragment>
   );

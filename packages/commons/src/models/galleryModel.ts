@@ -22,6 +22,7 @@ export const galleryMetadataModel = t.Intersect([
   t.Omit(galleryModel, ["pages"]),
   t.Object({
     pageCount: t.Integer({ minimum: 0 }),
+    externalReaderUrl: t.Optional(t.String()),
   }),
 ]);
 

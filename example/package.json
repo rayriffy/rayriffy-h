@@ -8,8 +8,8 @@
   },
   "dependencies": {
     "@riffyh/adapter-ehentai": "workspace:*",
+    "@riffyh/adapter-koakuma": "workspace:*",
     "@riffyh/adapter-nhentai": "workspace:*",
-    "@riffyh/adapter-niyaniya": "workspace:*",
     "@riffyh/adapter-store": "workspace:*",
     "@riffyh/commons": "workspace:*",
     "@riffyh/execute": "workspace:*",

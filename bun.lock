@@ -29,6 +29,18 @@
         "tsdown": "0.23.4",
       },
     },
+    "adapter/koakuma": {
+      "name": "@riffyh/adapter-koakuma",
+      "version": "1.0.0",
+      "dependencies": {
+        "@riffyh/commons": "workspace:*",
+        "cheerio": "1.2.0",
+        "p-throttle": "8.1.1",
+      },
+      "devDependencies": {
+        "tsdown": "0.23.4",
+      },
+    },
     "adapter/nhentai": {
       "name": "@riffyh/adapter-nhentai",
       "version": "1.2.5",
@@ -100,8 +112,8 @@
       "version": "1.0.6",
       "dependencies": {
         "@riffyh/adapter-ehentai": "workspace:*",
+        "@riffyh/adapter-koakuma": "workspace:*",
         "@riffyh/adapter-nhentai": "workspace:*",
-        "@riffyh/adapter-niyaniya": "workspace:*",
         "@riffyh/adapter-store": "workspace:*",
         "@riffyh/commons": "workspace:*",
         "@riffyh/execute": "workspace:*",
@@ -583,6 +595,8 @@
     "@remix-run/route-pattern": ["@remix-run/route-pattern@0.22.1", "", {}, "sha512-czdGJWh09Lapvcqt7Vb09KlrU2PhRJ8xQaI+AItTuD9aDJ5MAgxnS38lnys6Ll+6RJEqPiaUqTwIQhVLwFvv+w=="],
 
     "@riffyh/adapter-ehentai": ["@riffyh/adapter-ehentai@workspace:adapter/ehentai"],
+
+    "@riffyh/adapter-koakuma": ["@riffyh/adapter-koakuma@workspace:adapter/koakuma"],
 
     "@riffyh/adapter-nhentai": ["@riffyh/adapter-nhentai@workspace:adapter/nhentai"],
 
