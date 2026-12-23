@@ -104,3 +104,7 @@ If the source only provides metadata, set `externalReaderUrl` to an HTTPS reader
 The server keeps `GET /gallery` as the complete-gallery compatibility endpoint. The web reader uses `GET /gallery/initial` followed by `GET /gallery/pages` only when the adapter returns metadata. `getFullGallery` from `@riffyh/commons` is available to command-line or storage consumers that always need a complete gallery.
 
 We welcome contributions to this project! If you create a custom data source adapter, feel free to submit a pull request to have your package listed as a community-supported data source.
+
+### Image caching
+
+Successful `GET /image` responses use `Vary: Origin` because CORS reflects the requesting origin. Both newly processed images and filesystem cache hits advertise one day of browser freshness and 30 days for CDNs that honor `CDN-Cache-Control`. Keep the entire query string in the CDN cache key so that sources, formats, covers, and pages stay distinct.

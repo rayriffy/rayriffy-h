@@ -26,6 +26,12 @@ import { encodeBase64, decodeBase64 } from "tweetnacl-util";
 
 const log = debug("riffyh:server");
 const cache = defineCacheInstance();
+const imageFileTtlMs = 86_400_000; // One day
+const imageCacheHeaders = {
+  "Cache-Control": "public, max-age=86400",
+  "CDN-Cache-Control": "public, max-age=2592000",
+  "Cloudflare-CDN-Cache-Control": "public, max-age=2592000",
+};
 
 log("warming up server...");
 
@@ -180,7 +186,10 @@ const server = new Elysia()
   })
   .get(
     "/image",
-    async ({ query }) => {
+    async ({ query, set }) => {
+      // CORS reflects the request origin. A wildcard Vary would prevent shared cache hits.
+      set.headers.vary = "Origin";
+
       try {
         const cacheKeys = [query.dataSource, query.url, query.format, query.type];
 
@@ -195,7 +204,7 @@ const server = new Elysia()
                 (sourceImage.format === "webp" && sourceImage.isAnimated)
                   ? `image/${sourceImage.format}`
                   : `image/${query.format}`,
-              "Cache-Control": "public, max-age=86400000",
+              ...imageCacheHeaders,
             },
           });
         }
@@ -215,48 +224,30 @@ const server = new Elysia()
               })
               .webp({ quality: 72 })
               .toBuffer();
-            await cache.write(
-              cacheKeys,
-              resizedImage,
-              86_400_000, // 1 month
-            );
+            await cache.write(cacheKeys, resizedImage, imageFileTtlMs);
             return new Response(resizedImage, {
               headers: {
                 "Content-Type": "image/webp",
-                "Cache-Control": "public, max-age=86400",
-                "CDN-Cache-Control": "public, max-age=2592000",
-                "Cloudflare-CDN-Cache-Control": "public, max-age=2592000",
+                ...imageCacheHeaders,
               },
             });
           }
-          await cache.write(
-            cacheKeys,
-            image,
-            86_400_000, // 1 month
-          );
+          await cache.write(cacheKeys, image, imageFileTtlMs);
           return new Response(image, {
             headers: {
               "Content-Type": "image/gif",
-              "Cache-Control": "public, max-age=86400",
-              "CDN-Cache-Control": "public, max-age=2592000",
-              "Cloudflare-CDN-Cache-Control": "public, max-age=2592000",
+              ...imageCacheHeaders,
             },
           });
         }
 
         if (sourceImage.image === null) {
           if (sourceImage.format === "webp" && sourceImage.isAnimated && query.format === "jpeg") {
-            await cache.write(
-              cacheKeys,
-              image,
-              86_400_000, // 1 month
-            );
+            await cache.write(cacheKeys, image, imageFileTtlMs);
             return new Response(image, {
               headers: {
                 "Content-Type": "image/webp",
-                "Cache-Control": "public, max-age=86400",
-                "CDN-Cache-Control": "public, max-age=2592000",
-                "Cloudflare-CDN-Cache-Control": "public, max-age=2592000",
+                ...imageCacheHeaders,
               },
             });
           }
@@ -269,18 +260,12 @@ const server = new Elysia()
               ? sharpImage.webp({ quality: 72 })
               : sharpImage.jpeg({ quality: 72 })
           ).toBuffer();
-          await cache.write(
-            cacheKeys,
-            resizedImage,
-            86_400_000, // 1 month
-          );
+          await cache.write(cacheKeys, resizedImage, imageFileTtlMs);
 
           return new Response(resizedImage, {
             headers: {
               "Content-Type": `image/${query.format}`,
-              "Cache-Control": "public, max-age=86400",
-              "CDN-Cache-Control": "public, max-age=2592000",
-              "Cloudflare-CDN-Cache-Control": "public, max-age=2592000",
+              ...imageCacheHeaders,
             },
           });
         }
@@ -298,18 +283,12 @@ const server = new Elysia()
           });
 
         const resizedImage = await sourceImage.image.buffer();
-        await cache.write(
-          cacheKeys,
-          resizedImage,
-          86_400_000, // 1 month
-        );
+        await cache.write(cacheKeys, resizedImage, imageFileTtlMs);
 
         return new Response(resizedImage, {
           headers: {
             "Content-Type": `image/${query.format}`,
-            "Cache-Control": "public, max-age=86400",
-            "CDN-Cache-Control": "public, max-age=2592000",
-            "Cloudflare-CDN-Cache-Control": "public, max-age=2592000",
+            ...imageCacheHeaders,
           },
         });
       } catch (e) {
