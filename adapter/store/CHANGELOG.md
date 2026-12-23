@@ -1,5 +1,13 @@
 # @riffyh/adapter-store
 
+## 1.2.10
+
+### Patch Changes
+
+- Updated dependencies [2c3a0e1]
+  - @riffyh/commons@3.1.0
+  - @riffyh/database@1.0.9
+
 ## 1.2.9
 
 ### Patch Changes

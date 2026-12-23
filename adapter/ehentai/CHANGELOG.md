@@ -1,5 +1,12 @@
 # @riffyh/adapter-ehentai
 
+## 2.0.2
+
+### Patch Changes
+
+- Updated dependencies [2c3a0e1]
+  - @riffyh/commons@3.1.0
+
 ## 2.0.1
 
 ### Patch Changes

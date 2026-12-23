@@ -1,5 +1,12 @@
 # @riffyh/adapter-nhentai
 
+## 1.2.7
+
+### Patch Changes
+
+- Updated dependencies [2c3a0e1]
+  - @riffyh/commons@3.1.0
+
 ## 1.2.6
 
 ### Patch Changes
