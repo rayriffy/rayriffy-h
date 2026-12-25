@@ -1,6 +1,6 @@
 {
   "name": "@riffyh/execute",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Execuable command as an extension of Riffy H system",
   "repository": {
     "type": "git",

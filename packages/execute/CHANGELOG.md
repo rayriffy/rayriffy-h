@@ -1,5 +1,11 @@
 # @riffyh/execute
 
+## 1.0.13
+
+### Patch Changes
+
+- e9bbc43: Normalize numeric gallery IDs before checking the store and skip repeated IDs in the same sync.
+
 ## 1.0.12
 
 ### Patch Changes

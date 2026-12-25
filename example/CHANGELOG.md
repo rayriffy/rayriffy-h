@@ -1,5 +1,12 @@
 # @riffyh/example
 
+## 1.0.10
+
+### Patch Changes
+
+- Updated dependencies [e9bbc43]
+  - @riffyh/execute@1.0.13
+
 ## 1.0.9
 
 ### Patch Changes
