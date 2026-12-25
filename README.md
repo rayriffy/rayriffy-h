@@ -79,6 +79,8 @@ A list of data sources to be used by your server. Please refer to the [Data Sour
 
 A list of stores for each data source to be saved locally in the database via the `@riffyh/adapter-store` package.
 
+Use strings for `store.ids`. The `execute sync` command converts numeric IDs to strings, removes repeated IDs in each store, and skips galleries already saved under that source key. String IDs retain leading zeros and any source-specific tokens.
+
 ## Data Sources
 
 We currently provide the following officially supported data source adapters:
